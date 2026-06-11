@@ -1,0 +1,18 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.ly</groupId>
+        <artifactId>ah-algoharbor-subject</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>ah-algoharbor-application</artifactId>
+    <packaging>pom</packaging>
+    <name>ah-algoharbor-application</name>
+
+    <modules>
+        <module>ah-algoharbor-application-controller</module>
+        <module>ah-algoharbor-application-job</module>
+        <module>ah-algoharbor-application-mq</module>
+    </modules>
+</project>
