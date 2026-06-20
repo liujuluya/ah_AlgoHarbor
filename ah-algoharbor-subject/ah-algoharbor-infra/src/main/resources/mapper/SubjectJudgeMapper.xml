@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ly.subject.infra.basic.mapper.SubjectJudgeMapper">
+
+    <resultMap id="SubjectJudgeResultMap" type="com.ly.subject.infra.basic.entity.SubjectJudge">
+        <id column="id" property="id"/>
+        <result column="subject_id" property="subjectId"/>
+        <result column="is_correct" property="isCorrect"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_time" property="createdTime"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_time" property="updatedTime"/>
+    </resultMap>
+
+    <!-- 新增判断题答案。 -->
+    <insert id="insert" parameterType="com.ly.subject.infra.basic.entity.SubjectJudge"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into subject_judge (
+            subject_id,
+            is_correct,
+            created_by,
+            created_time,
+            updated_by,
+            updated_time
+        ) values (
+            #{subjectId},
+            #{isCorrect},
+            #{createdBy},
+            #{createdTime},
+            #{updatedBy},
+            #{updatedTime}
+        )
+    </insert>
+
+    <!-- 根据题目 ID 查询判断题答案。 -->
+    <select id="queryBySubjectId" resultMap="SubjectJudgeResultMap">
+        select
+            id,
+            subject_id,
+            is_correct,
+            created_by,
+            created_time,
+            updated_by,
+            updated_time
+        from subject_judge
+        where subject_id = #{subjectId}
+        limit 1
+    </select>
+</mapper>

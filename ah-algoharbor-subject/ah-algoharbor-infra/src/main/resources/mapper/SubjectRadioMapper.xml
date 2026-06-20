@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ly.subject.infra.basic.mapper.SubjectRadioMapper">
+
+    <resultMap id="SubjectRadioResultMap" type="com.ly.subject.infra.basic.entity.SubjectRadio">
+        <id column="id" property="id"/>
+        <result column="subject_id" property="subjectId"/>
+        <result column="option_type" property="optionType"/>
+        <result column="option_content" property="optionContent"/>
+        <result column="is_correct" property="isCorrect"/>
+        <result column="created_by" property="createdBy"/>
+        <result column="created_time" property="createdTime"/>
+        <result column="updated_by" property="updatedBy"/>
+        <result column="updated_time" property="updatedTime"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+    <!-- 批量新增单选题选项。 -->
+    <insert id="batchInsert">
+        insert into subject_radio (
+            subject_id,
+            option_type,
+            option_content,
+            is_correct,
+            created_by,
+            created_time,
+            updated_by,
+            updated_time,
+            is_deleted
+        ) values
+        <foreach collection="list" item="item" separator=",">
+            (
+                #{item.subjectId},
+                #{item.optionType},
+                #{item.optionContent},
+                #{item.isCorrect},
+                #{item.createdBy},
+                #{item.createdTime},
+                #{item.updatedBy},
+                #{item.updatedTime},
+                #{item.isDeleted}
+            )
+        </foreach>
+    </insert>
+
+    <!-- 根据题目 ID 查询单选题选项。 -->
+    <select id="queryBySubjectId" resultMap="SubjectRadioResultMap">
+        select
+            id,
+            subject_id,
+            option_type,
+            option_content,
+            is_correct,
+            created_by,
+            created_time,
+            updated_by,
+            updated_time,
+            is_deleted
+        from subject_radio
+        where subject_id = #{subjectId}
+          and is_deleted = 0
+        order by option_type asc
+    </select>
+</mapper>
